@@ -124,9 +124,12 @@ export const exerciseInUse = (id) =>
 
 /* ---------- Settings ---------- */
 
-export function updateSettings(patch) {
+// quiet: save without redrawing the screen (used by toggles so their
+// animation isn't cut off and the tap feels instant).
+export function updateSettings(patch, { quiet = false } = {}) {
   Object.assign(state.settings, patch);
-  commit('settings');
+  if (quiet) storage.save('settings', state.settings);
+  else commit('settings');
 }
 
 /* ---------- Routines ---------- */
@@ -165,13 +168,14 @@ export function routineItem(exerciseId) {
 
 // Editing an example routine makes it the user's own, so removing
 // example data later won't delete their changes.
-export function updateRoutine(id, mutator) {
+export function updateRoutine(id, mutator, { quiet = false } = {}) {
   const r = getRoutine(id);
   if (!r) return;
   mutator(r);
   r.isSample = false;
   r.updatedAt = Date.now();
-  commit('routines');
+  if (quiet) storage.save('routines', state.routines);
+  else commit('routines');
 }
 
 export function duplicateRoutine(id) {

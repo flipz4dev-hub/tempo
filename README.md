@@ -16,8 +16,12 @@ The iPhone has to load the app once over **https**. That's what turns on offline
 4. On the empty repository page, click **uploading an existing file**.
 5. Open the unzipped folder in File Explorer, select **everything inside it** (Ctrl+A) and drag it onto the upload page. Drag what's *inside* the folder, not the folder itself. Then click **Commit changes**.
 6. Go to **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, pick **main** and **/ (root)**, then click **Save**.
-7. Wait a minute or two and refresh. The page will show your address, something like
+7. Stay on the **Settings → Pages** screen. Wait a minute or two, then refresh the page (F5). When the site is ready, a box at the **top of the Pages screen**, just under the "GitHub Pages" heading, says **"Your site is live at"** followed by your address, with a **Visit site** button beside it. The address looks like this:
    `https://YOUR-USERNAME.github.io/tempo/`
+   (`YOUR-USERNAME` is your GitHub username, all lower case.)
+   - **No box yet?** It's still building. Open the **Actions** tab at the top of the repository. You'll see a run called **"pages build and deployment"**. A yellow dot means it's still working. A green tick means it's finished, so go back to Settings → Pages and refresh.
+   - **Finding it again later:** on your repository's main page, look in the right-hand column under **Deployments** and click **github-pages**. The page that opens shows the link.
+   - Click **Visit site** to check it opens on your PC, then type the same address into Safari on your iPhone (or send it to yourself).
 
 > The repository only holds the app's code. Your workouts never leave your phone.
 

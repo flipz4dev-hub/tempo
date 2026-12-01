@@ -11,12 +11,12 @@ import { pickRest } from './workout.js';
 import { openExerciseDetail, openCreateExercise, describe } from './picker.js';
 import { navigate } from '../app.js';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.1';
 
-const toggle = (key, label, sub = '') => `<div class="switch-row">
-    <span id="lbl-${key}"><strong>${label}</strong>${sub ? `<br><span class="small muted">${sub}</span>` : ''}</span>
-    <span class="switch"><input type="checkbox" role="switch" aria-labelledby="lbl-${key}" ${state.settings[key] ? 'checked' : ''} data-change="s-toggle" data-key="${key}"><span class="track"></span></span>
-  </div>`;
+const toggle = (key, label, sub = '') => `<label class="switch-row is-toggle">
+    <span class="grow"><strong>${label}</strong>${sub ? `<br><span class="small muted">${sub}</span>` : ''}</span>
+    <span class="switch"><input type="checkbox" role="switch" ${state.settings[key] ? 'checked' : ''} data-change="s-toggle" data-key="${key}"><span class="track" aria-hidden="true"></span></span>
+  </label>`;
 
 export function render(params) {
   if (params.page === 'exercises') return renderLibrary();
@@ -262,7 +262,7 @@ export const inputs = {
 
 export const changes = {
   's-toggle'(el) {
-    updateSettings({ [el.dataset.key]: el.checked });
+    updateSettings({ [el.dataset.key]: el.checked }, { quiet: true });
   },
   async 's-import'(el) {
     const file = el.files?.[0];

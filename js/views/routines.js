@@ -209,10 +209,10 @@ export function render({ id }) {
           <input class="input" value="${esc(r.name)}" maxlength="60" data-change="r-name" data-id="${r.id}" data-fkey="r-name" autocomplete="off"></label>
         <label class="field"><span class="field-label">Notes</span>
           <textarea class="textarea" maxlength="400" data-change="r-notes" data-id="${r.id}" data-fkey="r-notes" placeholder="Optional">${esc(r.notes || '')}</textarea></label>
-        <div class="switch-row card tight">
-          <span><strong>Pin to Home</strong><br><span class="small muted">Quick-start it from the Home screen</span></span>
-          <span class="switch"><input type="checkbox" role="switch" ${r.pinned ? 'checked' : ''} data-change="r-pin" data-id="${r.id}" aria-label="Pin to Home"><span class="track"></span></span>
-        </div>
+        <label class="switch-row is-toggle card tight">
+          <span class="grow"><strong>Pin to Home</strong><br><span class="small muted">Quick-start it from the Home screen</span></span>
+          <span class="switch"><input type="checkbox" role="switch" ${r.pinned ? 'checked' : ''} data-change="r-pin" data-id="${r.id}"><span class="track" aria-hidden="true"></span></span>
+        </label>
       </div>
       <section class="section">
         <div class="section-head"><h2 class="section-title">Exercises</h2></div>
@@ -296,7 +296,7 @@ export const changes = {
     updateRoutine(el.dataset.id, (r) => (r.notes = el.value.trim()));
   },
   'r-pin'(el) {
-    updateRoutine(el.dataset.id, (r) => (r.pinned = el.checked));
+    updateRoutine(el.dataset.id, (r) => (r.pinned = el.checked), { quiet: true });
   },
   'ri-field'(el) {
     const field = el.dataset.field;

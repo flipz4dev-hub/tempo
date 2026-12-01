@@ -1,6 +1,6 @@
 // Service worker: caches the whole app so it opens with no connection.
 // Bump VERSION whenever you change any file so phones pick up the update.
-const VERSION = 'tempo-v1.0.0';
+const VERSION = 'tempo-v1.0.1';
 
 const FILES = [
   './',
